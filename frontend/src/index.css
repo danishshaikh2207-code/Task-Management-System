@@ -1,0 +1,60 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+}
+
+/* Theme Settings */
+
+.app {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.light-mode {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.dark-mode {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+.dark-mode .main-content {
+  background-color: #0f172a;
+}
+
+.dark-mode .task-item,
+.dark-mode .stat-card,
+.dark-mode .task-form,
+.dark-mode .settings-card {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+.dark-mode .task-details p,
+.dark-mode .settings-card p {
+  color: #cbd5e1;
+}
+
+.theme-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background-color: #1d4ed8;
+}
+
