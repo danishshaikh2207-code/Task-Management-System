@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import './App.css';
-
+const API_BASE_URL = "https://task-management-system-production-cfc91769.up.railway.app";
 function App() {
 
   const [tasks, setTasks] = useState([]);
@@ -14,7 +14,7 @@ useEffect(() => {
   localStorage.setItem('darkMode', darkMode);
 }, [darkMode]);
 useEffect(() => {
-  fetch('http://127.0.0.1:5000/tasks')
+  fetch(`${API_BASE_URL}/tasks`)
     .then(response => {
       if (!response.ok) {
         throw new Error('Failed to fetch tasks');
@@ -22,13 +22,17 @@ useEffect(() => {
       return response.json();
     })
     .then(data => {
-      const formattedTasks = data.map(task => ({
-        ...task,
-        dueDate: task.due_date
-      }));
+  console.log("API DATA:", data);
 
-      setTasks(formattedTasks);
-    })
+  const formattedTasks = data.map(task => ({
+    ...task,
+    dueDate: task.due_date
+  }));
+
+  console.log("FORMATTED TASKS:", formattedTasks);
+
+  setTasks(formattedTasks);
+})
     .catch(error => {
       console.error('Error fetching tasks:', error);
     });
@@ -94,7 +98,7 @@ if (editingTaskId !== null) {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:5000/update-task/${editingTaskId}`,
+      `${API_BASE_URL}/update-task/${editingTaskId}`,
       {
         method: 'PUT',
         headers: {
@@ -151,7 +155,7 @@ setCategory(defaultCategory);
   };
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/add-task', {
+    const response = await fetch(`${API_BASE_URL}/add-task`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -209,7 +213,7 @@ async function updateTaskStatus(id, newStatus) {
     const task = tasks.find(task => task.id === id);
 
     const response = await fetch(
-      `http://127.0.0.1:5000/update-task/${id}`,
+      `${API_BASE_URL}/update-task/${id}`,
       {
         method: 'PUT',
         headers: {
@@ -255,7 +259,7 @@ function deleteTask(id) {
 async function confirmDeleteTask() {
   try {
     const response = await fetch(
-      `http://127.0.0.1:5000/delete-task/${deleteTaskId}`,
+      `${API_BASE_URL}/delete-task/${deleteTaskId}`,
       {
         method: 'DELETE'
       }
